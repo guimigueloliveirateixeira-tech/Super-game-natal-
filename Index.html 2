@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SUPER GAME TV 3D - Mapa Galáctico</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background:
+    radial-gradient(circle at 20% 20%, #48218b, transparent 35%),
+    radial-gradient(circle at 80% 70%, #064c91, transparent 35%),
+    #080522;
+  min-height: 100vh;
+}
+
+h1 {
+  color: #ffe45e;
+  text-shadow: 0 0 15px #ff9d00;
+  padding: 18px 8px 4px;
+}
+
+.info {
+  font-size: 19px;
+  margin: 12px;
+}
+
+.nave {
+  font-size: 65px;
+  animation: voar 3s infinite alternate ease-in-out;
+}
+
+@keyframes voar {
+  from { transform: translateY(0) rotate(-8deg); }
+  to { transform: translateY(-15px) rotate(8deg); }
+}
+
+.planetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 16px;
+  max-width: 1000px;
+  padding: 15px;
+  margin: auto;
+}
+
+.planeta {
+  border: 3px solid #8c75ff;
+  border-radius: 22px;
+  padding: 14px 8px;
+  background: linear-gradient(145deg, #30206c, #101c54);
+  box-shadow: 0 0 15px #765aff;
+  min-height: 190px;
+}
+
+.mundo {
+  font-size: 65px;
+  margin: 5px;
+}
+
+.planeta h2 {
+  font-size: 17px;
+  color: #ffe778;
+  min-height: 38px;
+}
+
+.planeta p {
+  margin: 8px;
+}
+
+button {
+  background: linear-gradient(135deg, #ffdb35, #ff8b16);
+  border: 0;
+  border-radius: 14px;
+  padding: 11px 15px;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+  margin: 5px;
+}
+
+button:active {
+  transform: scale(.95);
+}
+
+.fechado {
+  filter: grayscale(.7);
+  opacity: .75;
+}
+
+.rodape {
+  padding: 20px;
+  color: #d7d0ff;
+}
+
+</style>
+</head>
+<body>
+
+<h1>🌌 SUPER GAME TV 3D 🌌</h1>
+<h2>O MAPA DA NOSSA GALÁXIA</h2>
+
+<div class="nave">🚀</div>
+
+<div class="info">
+  ⭐ As tuas estrelas:
+  <strong id="estrelas">0</strong>
+</div>
+
+<div class="planetas" id="mapa">
+
+  <div class="planeta">
+    <div class="mundo">🌳</div>
+    <h2>1. Planeta da Floresta</h2>
+    <p>🌟 0 estrelas</p>
+    <button onclick="entrar(0)">Explorar</button>
+  </div>
+
+  <div class="planeta">
+    <div class="mundo">🍬</div>
+    <h2>2. Planeta do Sura</h2>
+    <p>🌟 3 estrelas</p>
+    <button onclick="entrar(3)">Explorar</button>
+  </div>
+
+  <div class="planeta">
+    <div class="mundo">🌋</div>
+    <h2>3. Planeta Vulcão</h2>
+    <p>🌟 6 estrelas</p>
+    <button onclick="entrar(6)">Explorar</button>
+  </div>
+
+  <div class="planeta">
+    <div class="mundo">🌊</div>
+    <h2>4. Planeta Oceano</h2>
+    <p>🌟 10 estrelas</p>
+    <button onclick="entrar(10)">Explorar</button>
+  </div>
+
+  <div class="planeta">
+    <div class="mundo">🌈</div>
+    <h2>5. Planeta Arco-Íris</h2>
+    <p>🌟 15 estrelas</p>
+    <button onclick="entrar(15)">Explorar</button>
+  </div>
+
+  <div class="planeta">
+    <div class="mundo">👑</div>
+    <h2>6. Planeta Supremo</h2>
+    <p>🌟 25 estrelas</p>
+    <button onclick="entrar(25)">Explorar</button>
+  </div>
+
+</div>
+
+<h2>⭐ Centro de aventuras ⭐</h2>
+<p>Completa desafios para ganhar estrelas!</p>
+
+<button onclick="ganharEstrela()">⭐ Ganhar uma estrela (teste)</button>
+<button onclick="reiniciar()">Recomeçar mapa</button>
+
+<div class="rodape">
+  🚀 Explora os planetas e descobre os seus segredos!
+  <p>SUPER GAME TV 3D — PLANETA INFINITO ULTRA</p>
+</div>
+
+<script>
+let estrelas = 0;
+
+function atualizar() {
+  document.getElementById("estrelas").textContent = estrelas;
+}
+
+function ganharEstrela() {
+  estrelas++;
+  atualizar();
+  alert("Boa! Ganhaste uma estrela! ⭐");
+}
+
+function entrar(necessarias) {
+  if (estrelas >= necessarias) {
+    alert("🚀 Bem-vindo à aventura deste planeta!");
+  } else {
+    alert(
+      "Ainda precisas de " +
+      (necessarias - estrelas) +
+      " estrelas para desbloquear este planeta! ⭐"
+    );
+  }
+}
+
+function reiniciar() {
+  estrelas = 0;
+  atualizar();
+}
+</script>
+
+</body>
+</html>
